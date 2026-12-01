@@ -158,7 +158,7 @@ class Service:
 
 
     @staticmethod
-    def profissional_inserir(nome, email, especialidade, senha):
+    def profissional_inserir(nome, email, especialidade, senha, imagem):
         profissionais = Service.profissional_listar()
         clientes = Service.cliente_listar()
         for p in profissionais:
@@ -167,7 +167,7 @@ class Service:
         for c in clientes:
             if email == c.get_email():
                 raise ValueError('Email não deve ser igual')
-        obj = Profissional(0, nome, email, especialidade, senha)
+        obj = Profissional(0, nome, email, especialidade, senha, imagem)
         ProfissionalDAO().inserir(obj)
     @staticmethod
     def profissional_listar():
@@ -178,7 +178,7 @@ class Service:
     def profissional_listar_id(id):
         return ProfissionalDAO().listar_id(id)
     @staticmethod
-    def profissional_atualizar(id, nome, email, especialidade, senha):
+    def profissional_atualizar(id, nome, email, especialidade, senha, imagem):
         profissionais = Service.profissional_listar()
         clientes = Service.cliente_listar()
         for p in profissionais:
@@ -187,7 +187,7 @@ class Service:
         for c in clientes:
             if email == c.get_email():
                 raise ValueError('Email não deve ser igual')
-        obj = Profissional(id, nome, email, especialidade, senha)
+        obj = Profissional(id, nome, email, especialidade, senha, imagem)
         ProfissionalDAO().atualizar(obj)
     @staticmethod
     def profissional_excluir(id):
@@ -237,6 +237,10 @@ class Service:
         h.sort(key = lambda obj : obj.get_data())
         return h
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 30dde2a (imagem do profissional)
 
     
     #Nova Funcionalidade: Histórico de Atendimentos de um Cliente (v2)
@@ -275,6 +279,7 @@ class Service:
             if p.get_email() == email and p.get_senha() == senha: return {"id": p.get_id(), "nome": p.get_nome(),}
         return None
 
+<<<<<<< HEAD
 
     #fazendo agenda semanal: 
 
@@ -307,3 +312,5 @@ class Service:
 
         return resultado
 
+=======
+>>>>>>> 30dde2a (imagem do profissional)

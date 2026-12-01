@@ -10,11 +10,13 @@ class PerfilProfissionalUI:
         email = st.text_input("Informe o novo e-mail", op.get_email())
         especialidade = st.text_input("Informe a nova especialidade", op.get_especialidade())
         senha = st.text_input("Informe a nova senha", op.get_senha(), type="password")
+        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"])
+        imagem = foto.getvalue() if foto else None
 
         if st.button("Atualizar"):
             try:
                 id = op.get_id()
-                Service.profissional_atualizar(id, nome, email, especialidade, senha)
+                Service.profissional_atualizar(id, nome, email, especialidade, senha, imagem)
                 st.success("Profissional atualizado com sucesso")
                 time.sleep(2)
                 st.rerun() 

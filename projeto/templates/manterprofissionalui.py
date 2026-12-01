@@ -27,10 +27,12 @@ class ManterProfissionalUI:
         email = st.text_input("Informe o e-mail")
         especialidade = st.text_input("Informe a especialidade")
         senha = st.text_input("Informe a senha", type="password")
+        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"])
+        imagem = foto.getvalue() if foto else None
 
         if st.button("Inserir"):
             try:
-                Service.profissional_inserir(nome, email, especialidade, senha)
+                Service.profissional_inserir(nome, email, especialidade, senha, imagem)
                 st.success("Profissional inserido com sucesso")
                 time.sleep(2)
                 st.rerun()
@@ -46,11 +48,13 @@ class ManterProfissionalUI:
             email = st.text_input("Informe o novo email", op.get_email())
             especialidade = st.text_input("Informe a nova especialidade", op.get_especialidade())
             senha = st.text_input("Nova senha", op.get_senha(), type="password")
+            foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"])
+            imagem = foto.getvalue() if foto else None
 
             if st.button("Atualizar"):
                 try:
                     id = op.get_id()
-                    Service.profissional_atualizar(id, nome, email, especialidade, senha)
+                    Service.profissional_atualizar(id, nome, email, especialidade, senha, imagem)
                     st.success("Profissional atualizado com sucesso")
                     time.sleep(2)
                     st.rerun()
