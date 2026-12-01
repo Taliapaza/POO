@@ -312,5 +312,54 @@ class Service:
 
         return resultado
 
+<<<<<<< HEAD
 =======
 >>>>>>> 30dde2a (imagem do profissional)
+=======
+
+
+
+        #totalizar meus atendimentos (cliente)
+
+        @staticmethod
+        def atendimento_totalizar_meus_atendimentos(id_profissional, data_inicio, data_fim):
+            resultado = {} #dicionario
+
+            atendimentos = Service.atendimento_listar() #procurar por todos os atendimentos 
+
+            for atendimento in atendimentos: #percorrer a lista de atendimentos 
+                data_atendimento = atendimento.get_data().date() #pega dos atendimentos só a data (sem tempo)
+
+                if data_inicio <= data_atendimento <= data_fim: #verificar se a data de atendimento tá na data que colocou (no intervalo no caso)
+                    horario = Service.horario_listar_id( #pega o horário do atendimento 
+                        atendimento.get_id_horario()
+                    )
+
+                    if horario != None and horario.get_id_profissional() == id_profissional: #ver se o horário é do profissional logado 
+
+                        servico = Service.servico_listar_id( #pega o serviço relacionado ao horário
+                            horario.get_id_servico()
+                        )
+
+                        if servico != None: 
+                            descricao = servico.get_descricao() #pega a descrição do servico
+
+                             #somar mais um atendimento para esse servico
+                            if descricao in resultado:
+                                resultado[descricao] += 1 #se tiver ocorrencia do servico já 
+                            else:
+                                resultado[descricao] = 1 #se ainda não tiver nenhum desse servico 
+
+            lista = [] 
+            for descricao, quantidade in resultado.items(): #salvar tudo do dicionário em uma lista 
+                lista.append({
+                    "Serviço": descricao,
+                    "Quantidade": quantidade
+                })
+
+            lista.sort(key=lambda obj: obj["Serviço"].casefold()) #ordenar em ordem alfabetica 
+
+            return lista
+
+
+>>>>>>> 78491cd (Implementa totalizar meus atendimentos)

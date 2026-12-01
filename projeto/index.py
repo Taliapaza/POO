@@ -17,6 +17,7 @@ from templates.totalizaratendimentos import TotalizarAtendimentosUI
 from templates.listaagendaclienteui import ListarAgendaClienteUI
 from templates.ListarHorariosNaoConfirmadosHojeUI import ListarHorariosNãoConfirmadosHojeUI
 from templates.mostraragendasemana import MostrarAgendaSemanaUI #agenda semanal
+from templates.totalizarmesatendimentosui import TotalizarMeusAtendimentosUI #totalizar meus atendimentos 
 
 #adicionando a nossa funcionalidade:
 from templates.historicoatendimentosui import HistoricoAtendimentosUI
@@ -41,11 +42,14 @@ class IndexUI:
         if op == "Histórico de Atendimentos": HistoricoAtendimentosUI.main()
 
     def menu_profissional():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Abrir Agenda", "Minha Agenda", "Confirmar Serviço"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados","Abrir Agenda","Minha Agenda","Confirmar Serviço","Totalizar Meus Atendimentos"])
         if op == "Meus Dados": PerfilProfissionalUI.main()
         if op == "Abrir Agenda": AbrirMinhaAgendaUI.main()
         if op == "Minha Agenda": VisualizarMinhaAgendaUI.main()
         if op == "Confirmar Serviço": ConfirmarServicoUI.main()
+        if op == "Totalizar Meus Atendimentos": TotalizarMeusAtendimentosUI.main() #totalizar meus atendimentos 
+
+        
 
     
     def menu_admin():
