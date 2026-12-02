@@ -237,12 +237,6 @@ class Service:
         h.sort(key = lambda obj : obj.get_data())
         return h
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 30dde2a (imagem do profissional)
-
-    
     #Nova Funcionalidade: Histórico de Atendimentos de um Cliente (v2)
 
     @staticmethod
@@ -279,9 +273,7 @@ class Service:
             if p.get_email() == email and p.get_senha() == senha: return {"id": p.get_id(), "nome": p.get_nome(),}
         return None
 
-<<<<<<< HEAD
-
-    #fazendo agenda semanal: 
+ 
 
     @staticmethod
     def admin_visualizar_agenda_semana():
@@ -311,6 +303,3 @@ class Service:
         resultado.sort(key=lambda obj: obj.get_data())
 
         return resultado
-
-=======
->>>>>>> 30dde2a (imagem do profissional)
