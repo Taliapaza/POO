@@ -229,7 +229,7 @@ class Service:
     
     
     @staticmethod
-    def admin_visualizar_agenda(id_profissional):
+    def admin_visualizar_agenda_cliente(id_profissional):
         h = []
         horarios = Service.horario_listar()
         for obj in horarios:
@@ -302,15 +302,15 @@ class Service:
         #ordenar do menor para o maior
         resultado.sort(key=lambda obj: obj.get_data())
 
-<<<<<<< HEAD
-        return resultado
-=======
-        return resultado
+#<<<<<<< HEAD
+        #"return resultado
+#=======
+        #return resultado
 
-<<<<<<< HEAD
-=======
->>>>>>> 30dde2a (imagem do profissional)
-=======
+#<<<<<<< HEAD
+#=======
+#>>>>>>> 30dde2a (imagem do profissional)
+#=======
 
 
 
@@ -355,7 +355,26 @@ class Service:
             lista.sort(key=lambda obj: obj["Serviço"].casefold()) #ordenar em ordem alfabetica 
 
             return lista
+    
+    @staticmethod
+    def totalizar_atendimentos_profissional(data_inicial, data_final):
+        profissionais = ProfissionalDAO().listar()
+        profissionais.sort(key=lambda obj: obj.get_nome().casefold())
+
+        dic = {}
+
+        for obj in profissionais:
+            dic[obj.get_id()] = 0
+
+        horarios = HorarioDAO().listar()
+
+        for h in horarios:
+            if h.get_confirmado() and data_inicial <= h.get_data().date() <= data_final:
+                dic[h.get_id_profissional()] += 1
+
+        return dic
 
 
->>>>>>> 78491cd (Implementa totalizar meus atendimentos)
->>>>>>> 8a497ef43167e6853cb79e5bb2eff329cd7fcfa7
+
+#>>>>>>> 78491cd (Implementa totalizar meus atendimentos)
+#>>>>>>> 8a497ef43167e6853cb79e5bb2eff329cd7fcfa7

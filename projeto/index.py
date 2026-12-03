@@ -53,7 +53,7 @@ class IndexUI:
 
     
     def menu_admin():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Clientes","Serviços", "Horários", "Profissionais", "Atendimentos", "Totalizar Atendimentos", "Listar agenda Cliente", "Listar Horarios Não Confirmados","Agenda da Semana"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Clientes","Serviços", "Horários", "Profissionais", "Atendimentos", "Totalizar Atendimentos Profissional", "Listar agenda Cliente", "Listar Horarios Não Confirmados","Agenda da Semana"])
 
         if op == "Meus Dados": PerfilAdminUI.main()
         if op == "Clientes": ManterClienteUI.main()
@@ -61,7 +61,7 @@ class IndexUI:
         if op == "Horários": ManterHorarioUI.main()
         if op == "Profissionais": ManterProfissionalUI.main()
         if op == "Atendimentos": ManterAtendimentoUI.main()
-        if op == "Totalizar Atendimentos": TotalizarAtendimentosUI.main()
+        if op == "Totalizar Atendimentos Profissional": TotalizarAtendimentoProfissionalUI.main()
         if op == "Listar agenda Cliente": ListarAgendaClienteUI.main()
         if op == "Listar Horarios Não Confirmados": ListarHorariosNãoConfirmadosHojeUI.main()
         if op == "Agenda da Semana": MostrarAgendaSemanaUI.main()
