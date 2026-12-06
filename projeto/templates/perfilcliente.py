@@ -17,7 +17,7 @@ class PerfilClienteUI:
         senha = st.text_input("Informe a nova senha", op.get_senha(), type="password")
 
         # Manter a foto atual caso não escolha outra
-        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"])
+        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"], key="foto_perfil")
         imagem = foto.getvalue() if foto else None
 
 

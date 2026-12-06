@@ -5,7 +5,7 @@ import time
 class AbrirContaUI:
     def main():
         st.header("Abrir Conta no Sistema")
-        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"])
+        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"], key="foto_cadastro_geral")
         nome = st.text_input("Informe o nome")
         email = st.text_input("Informe o e-mail")
         fone = st.text_input("Informe o fone")

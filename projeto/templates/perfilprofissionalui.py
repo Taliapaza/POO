@@ -5,12 +5,14 @@ import time
 class PerfilProfissionalUI:
     def main():
         st.header("Meus Dados")
+        
         op = Service.profissional_listar_id(st.session_state["usuario_id"])
+        st.image(op.get_imagem(), width=150)
         nome = st.text_input("Informe o novo nome", op.get_nome())
         email = st.text_input("Informe o novo e-mail", op.get_email())
         especialidade = st.text_input("Informe a nova especialidade", op.get_especialidade())
         senha = st.text_input("Informe a nova senha", op.get_senha(), type="password")
-        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"])
+        foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"], key="foto_perfil_profissional")
         imagem = foto.getvalue() if foto else None
 
         if st.button("Atualizar"):
