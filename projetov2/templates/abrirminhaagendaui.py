@@ -12,7 +12,7 @@ class AbrirMinhaAgendaUI:
         intervalo = st.text_input("Informe o intervalo entre os horários (min)")
         if st.button("Abrir Agenda"):
             try:
-                Service.horario_abrir_agenda(data, hora_inicio, hora_fim, int(intervalo), st.session_state["usuario_id"])
+                Service.abrir_agenda(data, hora_inicio, hora_fim, int(intervalo), st.session_state["usuario_id"])
                 st.success("Horários cadastrados com sucesso")
                 time.sleep(2)
                 st.rerun()
