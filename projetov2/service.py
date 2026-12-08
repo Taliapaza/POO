@@ -358,20 +358,24 @@ class Service:
 
     @staticmethod
     def totalizar_atendimentos_profissional(data_inicial, data_final):
-        if isinstance(data_inicial, datetime):
+        
+        if isinstance(data_inicial, datetime): #isinstance(): verifica se uma variável pertence a determinado tipo.- .date(): pega somente a parte da data, sem o horário.
             data_inicial = data_inicial.date()
         if isinstance(data_final, datetime):
             data_final = data_final.date()
 
-        profissionais = Service.profissional_listar()
-        dic = {obj.get_id(): 0 for obj in profissionais}
+        profissionais = Service.profissional_listar()#busca os profissionais cadastrados no sistema
+        dic = {obj.get_id(): 0 for obj in profissionais} #adiciona os dados em um dicionario
 
-        for atendimento in Service.atendimento_listar():
-            data_atendimento = atendimento.get_data().date()
-            if data_inicial <= data_atendimento <= data_final:
-                horario = Service.horario_listar_id(atendimento.get_id_horario())
-                if horario is not None and horario.get_id_profissional() in dic:
-                    dic[horario.get_id_profissional()] += 1
+        for atendimento in Service.atendimento_listar():#percorre os atendimentos que há 
+            data_atendimento = atendimento.get_data().date()#cria a variavel data atendimento que recebera a data do atendimento
+            if data_inicial <= data_atendimento <= data_final: #condição de verificação dose a data esta periodo selecionado
+                horario = Service.horario_listar_id(atendimento.get_id_horario())#precisa verificar a pessoa responsavel pelo horario do atendimento
+                #atendimento.get_is_horario vai informar o id do horario. o horario listar ira verificar o horario pelo id informado e esse dado será armazenado na variavel
+
+                if horario is not None and horario.get_id_profissional() in dic:#ciração de duas condições. verifica se o horario foi encontrado(nn nulo) 
+                                                                                #e se o id do profissional que esta ligado ao horario  esta no dicionario criado
+                    dic[horario.get_id_profissional()] += 1 #incrementa em 1 a quantidade de atendimentos do profissional correspondente ao horário.
 
         return dic
 

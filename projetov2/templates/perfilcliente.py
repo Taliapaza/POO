@@ -19,7 +19,7 @@ class PerfilClienteUI:
 
         # Manter a foto atual caso não escolha outra
         foto =  st.file_uploader( "Escolha sua foto de perfil",type=["png", "jpg", "jpeg"], key="foto_perfil")
-        imagem = foto.getvalue() if foto else op.get_imagem()
+        imagem = foto.getvalue() if foto else op.get_imagem()#if: foto atual e else usar a foto cadastrada
 
 
 
