@@ -1,5 +1,5 @@
 class Profissional:
-    def __init__(self, id, nome, email, especialidade, senha, imagem):
+    def __init__(self, id, nome, email, especialidade, senha, imagem):#adição de atributo imagem ao profissional
         self.set_id(id)
         self.set_nome(nome)
         self.set_email(email)

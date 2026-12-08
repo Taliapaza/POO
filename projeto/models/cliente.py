@@ -1,5 +1,5 @@
 class Cliente:
-    def __init__(self, id, nome, email, fone, senha, imagem):
+    def __init__(self, id, nome, email, fone, senha, imagem):#Adicionar novo atributo ao cliente
         self.set_id(id)
         self.set_nome(nome)
         self.set_email(email)

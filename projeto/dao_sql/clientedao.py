@@ -4,28 +4,28 @@ from models.cliente import Cliente
 class ClienteDAO(DAO):
     def inserir(self, obj):
         self.abrir()
-        sql = '''
-            INSERT INTO cliente (nome, email, fone, senha, imagem)
+        sql = ''' 
+            INSERT INTO cliente (nome, email, fone, senha, imagem) 
             VALUES (?, ?, ?, ?, ?)
-        '''
-        self.execute(sql, (obj.get_nome(), obj.get_email(), obj.get_fone(), obj.get_senha(), obj.get_imagem()))
-        self.fechar()
+        '''#insere um novo registro.
+        self.execute(sql, (obj.get_nome(), obj.get_email(), obj.get_fone(), obj.get_senha(), obj.get_imagem()))#executa o comando e envia os dados.
+        self.fechar()#fecha a conexão.
 
     def listar(self):
-        self.abrir()
-        sql = 'SELECT * FROM cliente'
-        cursor = self.execute(sql)
-        rows = cursor.fetchall()
-        objs = [Cliente(id, nome, email, fone, senha, imagem) for (id, nome, email, fone, senha, imagem) in rows]
+        self.abrir()# abre a conexão com o banco e sql guarda o comando sql.
+        sql = 'SELECT * FROM cliente'#seleciona todos os dados da tabela cliente
+        cursor = self.execute(sql)#executa o comando
+        rows = cursor.fetchall()#Recupera todos os registros
+        objs = [Cliente(id, nome, email, fone, senha, imagem) for (id, nome, email, fone, senha, imagem) in rows]#Transforma os registros em objetos. o método devolve todos os clientes como objetos Python.
         self.fechar()
         return objs
 
     def listar_id(self, id):
         self.abrir()
-        sql = 'SELECT * FROM cliente WHERE id = ?'
-        cursor = self.execute(sql, (id,))
-        row = cursor.fetchone()
-        obj = Cliente(*row) if row else None
+        sql = 'SELECT * FROM cliente WHERE id = ?' #where estabelece a condição
+        cursor = self.execute(sql, (id,))#executa a consulta
+        row = cursor.fetchone()#Recupera todos o registro
+        obj = Cliente(*row) if row else None #if row verifica se encontrou algum cliente.Cliente(*row): cria um objeto Cliente utilizando os dados encontrados.else None: se não encontrar nenhum cliente, retorna None.
         self.fechar()
         return obj
 
